@@ -161,11 +161,12 @@
   .hobby-card .hl { color: #c7cbff; font-weight: 600; }
 
   /* ===== Writing ===== */
-  .writing-card { text-align: center; max-width: 760px; margin: 0 auto; }
-  .writing-card .big { font-size: 2.4rem; display: block; margin-bottom: 14px; }
-  .writing-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
-  .writing-card p { color: var(--muted); font-size: 0.98rem; }
-  .writing-card .tags { justify-content: center; }
+  .article-card { display: flex; flex-direction: column; gap: 10px; }
+  .article-date { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-3); }
+  .article-card h3 { font-size: 1.05rem; }
+  .article-card p { color: var(--muted); font-size: 0.9rem; flex-grow: 1; }
+  .read-more { color: #c7cbff; font-weight: 600; font-size: 0.88rem; }
+  .article-card:hover .read-more { text-decoration: underline; }
 
   /* ===== Contact / CTA ===== */
   .cta-box {
@@ -401,18 +402,50 @@
     <div class="section-head reveal">
       <span class="eyebrow gradient-text">Writing</span>
       <h2>Notes from the field</h2>
-      <p>I write on Medium about the challenges I'm working through — the messy middle between idea and production.</p>
+      <p>I write on Medium about <span class="hl">AI agents</span>, <span class="hl">challenging engineering tasks</span>, and <span class="hl">fitness</span> — the messy middle between idea and production. Latest articles, synced automatically:</p>
     </div>
-    <div class="card writing-card reveal">
-      <span class="big">✍️</span>
-      <h3>Articles on Medium</h3>
-      <p>Deep dives on <span class="hl">AI agents</span> and locally hosted LLMs, war stories from <span class="hl">challenging engineering tasks</span> — pipeline ordering, silent data loss, 35× speedups — and notes on <span class="hl">fitness</span> and staying sharp as an engineer past 40.</p>
-      <div class="tags" style="margin-top:18px">
-        <span class="tag">AI Agents</span><span class="tag">LLMs</span><span class="tag">Engineering Challenges</span><span class="tag">Fitness</span>
-      </div>
-      <div style="margin-top:24px">
-        <a class="btn btn-primary" href="https://anniyanvr.medium.com/" target="_blank" rel="noopener">Read on Medium →</a>
-      </div>
+    <!-- ARTICLES:START -->
+    <div class="grid-3 articles-grid">
+      <a class="card article-card reveal" href="https://anniyanvr.medium.com/free-forever-gpu-by-the-second-instaade-ssh-automation-4e633a8b1b82" target="_blank" rel="noopener">
+        <div class="article-date">20 Dec 2026</div>
+        <h3>Free Forever, GPU by the Second: InstaADE + SSH Automation</h3>
+        <p>InstaADE gives your coding agents a free cloud Linux box from the menu bar. Continue reading on Medium »</p>
+        <span class="read-more">Read on Medium →</span>
+      </a>
+      <a class="card article-card reveal" href="https://anniyanvr.medium.com/spring-boot-boilerplate-htmx-crud-without-a-spa-4cf03e325136" target="_blank" rel="noopener">
+        <div class="article-date">13 Dec 2026</div>
+        <h3>Spring Boot Boilerplate + htmx: CRUD Without a SPA</h3>
+        <p>I added list, create, edit, and delete screens to a JWT-secured Spring Boot 4 API — no React, no JSON parsing, and 10 passing browser… Continue reading on Medium »</p>
+        <span class="read-more">Read on Medium →</span>
+      </a>
+      <a class="card article-card reveal" href="https://anniyanvr.medium.com/jira-without-api-tokens-automating-ticket-to-branch-with-an-ai-browser-bbcdf1097bd5" target="_blank" rel="noopener">
+        <div class="article-date">06 Dec 2026</div>
+        <h3>Jira Without API Tokens: Automating Ticket-to-Branch With an AI Browser</h3>
+        <p>ego lite gives your coding agent the browser you are already logged into. Continue reading on Medium »</p>
+        <span class="read-more">Read on Medium →</span>
+      </a>
+      <a class="card article-card reveal" href="https://anniyanvr.medium.com/we-ditched-the-dom-and-made-100k-xml-files-4-faster-ca33f3346974" target="_blank" rel="noopener">
+        <div class="article-date">05 Dec 2026</div>
+        <h3>We Ditched the DOM and Made 100K XML Files 4× Faster</h3>
+        <p>A 586 KB VTD-XML jar and a 50-line VTDXMLUtil replaced DocumentBuilder, cut heap by ~3×, and took our 120,000-file batch from 14 minutes… Continue reading on Medium »</p>
+        <span class="read-more">Read on Medium →</span>
+      </a>
+      <a class="card article-card reveal" href="https://anniyanvr.medium.com/agentic-ai-inside-epics-flow-the-model-is-the-easy-part-0d58d6890f1d" target="_blank" rel="noopener">
+        <div class="article-date">27 Nov 2026</div>
+        <h3>Agentic AI Inside Epic’s Flow: The Model Is the Easy Part</h3>
+        <p>I wired an agent into Epic’s FHIR sandbox. It was fast, fluent, and useless — until I stopped building a chatbot and started building for… Continue reading on Medium »</p>
+        <span class="read-more">Read on Medium →</span>
+      </a>
+      <a class="card article-card reveal" href="https://anniyanvr.medium.com/agents-need-resumability-too-what-s3mover-taught-me-about-building-reliable-agents-2b593af6245b" target="_blank" rel="noopener">
+        <div class="article-date">11 Nov 2026</div>
+        <h3>Agents Need Resumability Too: What s3mover Taught Me About Building Reliable Agents</h3>
+        <p>My infra agent said “done” and vanished — the fix was SQLite, retries, and independent verification, not a better prompt Continue reading on Medium »</p>
+        <span class="read-more">Read on Medium →</span>
+      </a>
+    </div>
+    <!-- ARTICLES:END -->
+    <div style="text-align:center;margin-top:28px">
+      <a class="btn btn-ghost" href="https://anniyanvr.medium.com/" target="_blank" rel="noopener">All articles on Medium →</a>
     </div>
   </div>
 </section>
